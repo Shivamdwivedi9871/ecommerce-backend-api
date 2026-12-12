@@ -22,7 +22,11 @@ jobs:
             python-version: '3.13'
         - run: pip install -r requirements.txt
         - run: python -m pytest
+        - run: alembic upgrade head
           env:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: testpassword
+            POSTGRES_DB: test_db
             DATABASE_URL: postgresql://postgres:testpassword@localhost:5432/test_db
             SECRET_KEY: ci_dummy_secret_key
             EMAIL: admin@test.com
