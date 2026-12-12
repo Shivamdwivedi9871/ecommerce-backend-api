@@ -17,6 +17,8 @@ from app.orders.routes import router as order_router
 from app.core.limiter import limiter
 
 
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(title="My E-Commerce API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['*'], allow_headers=['*'])
 v1_router = APIRouter(prefix='/api/v1')
