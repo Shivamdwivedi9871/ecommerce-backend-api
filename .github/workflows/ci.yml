@@ -1,0 +1,32 @@
+name: FastAPI CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: testpassword
+          POSTGRES_DB: test_db
+        ports: ['5432:5432']
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    
+    steps:
+        - uses: actions/checkout@v4
+        - uses: actions/setup-python@v5
+          with:
+            python-version: '3.13'
+        - run: pip install -requirements.txt
+        - run: python -m pytest
+          env:
+            DATABSE_URL: postgres://postgres:testpassword@localhost:5432/test_db
+            SECRET_KEY: ci_dummy_secret_key
+            EMAIL: admin@test.com
+            ALGORITHM: HS256
+            ACCESS_TOKEN_TIME: 30
+            BROKER_URL: redis://localhost:6379/0
+            BACKEND_URL: redis://localhost:6379/0
