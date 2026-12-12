@@ -21,8 +21,8 @@ jobs:
           with:
             python-version: '3.13'
         - run: pip install -r requirements.txt
-        - run: python -m pytest
         - run: alembic upgrade head
+        - run: python -m pytest
           env:
             POSTGRES_USER: postgres
             POSTGRES_PASSWORD: testpassword
