@@ -10,6 +10,13 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: testpassword
           POSTGRES_DB: test_db
+          DATABASE_URL: postgresql://postgres:testpassword@localhost:5432/test_db
+          SECRET_KEY: ci_dummy_secret_key
+          EMAIL: admin@test.com
+          ALGORITHM: HS256
+          ACCESS_TOKEN_TIME: 30
+          BROKER_URL: redis://localhost:6379/0
+          BACKEND_URL: redis://localhost:6379/0
         ports: ['5432:5432']
       redis:
         image: redis:7-alpine
@@ -23,14 +30,3 @@ jobs:
         - run: pip install -r requirements.txt
         - run: alembic upgrade head
         - run: python -m pytest
-          env:
-            POSTGRES_USER: postgres
-            POSTGRES_PASSWORD: testpassword
-            POSTGRES_DB: test_db
-            DATABASE_URL: postgresql://postgres:testpassword@localhost:5432/test_db
-            SECRET_KEY: ci_dummy_secret_key
-            EMAIL: admin@test.com
-            ALGORITHM: HS256
-            ACCESS_TOKEN_TIME: 30
-            BROKER_URL: redis://localhost:6379/0
-            BACKEND_URL: redis://localhost:6379/0
