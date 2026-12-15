@@ -21,7 +21,7 @@ def create_user(user_data:schemas.UserCreate, db:Session = Depends(get_db)):
     return new_user
 
 @router.post('/login', response_model=schemas.Token)
-@limiter.limit("5/minute")
+@limiter.limit("30/minute")
 def user_login(request:Request, login_data: schemas.UserLogin, db:Session = Depends(get_db)):
     user =  db.query(User).filter(User.email == login_data.email).first()
 

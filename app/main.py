@@ -15,6 +15,7 @@ from app.products.routes import admin_router, public_router
 from app.cart.routes import router as cart_router
 from app.orders.routes import router as order_router
 from app.core.limiter import limiter
+from app.ai.routes import router as ai_router
 
 
 Base.metadata.create_all(bind=engine)
@@ -29,6 +30,7 @@ v1_router.include_router(admin_router)
 v1_router.include_router(public_router)
 v1_router.include_router(cart_router)
 v1_router.include_router(order_router)
+v1_router.include_router(ai_router)
 app.include_router(v1_router)
 
 @app.middleware("http")
