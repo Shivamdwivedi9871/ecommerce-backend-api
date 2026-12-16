@@ -1,0 +1,11 @@
+<div id="products"></div>
+<script>
+    async function getProducts() {
+        const res = await fetch("http://127.0.0.1:8000/api/v1/products/");
+        const data = await res.json();
+        const box = document.getElementById("products");
+        box.innerHTML = data.items.map(p => `<p><b>${p.name}</b> - ${p.price} (stock: ${p.stock})</p>`).join("");
+        console.log(data);
+    }
+    getProducts();
+</script>
